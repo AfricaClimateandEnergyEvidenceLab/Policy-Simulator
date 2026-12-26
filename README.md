@@ -2,6 +2,8 @@
 
 When could everyone in your country have electricity? Choose any African country and test how money, crew growth, off-grid power and delays could change the answer, across 1,000 simulated futures.
 
+You can also test real energy targets, for electricity and clean cooking. The simulator shows where the recent pace leads, and how fast people would need to be reached to meet the target. Targets from national energy compacts are in for 35 countries. For the other 19, we used climate plans, government documents and other official sources. Where we found no national target to test, the simulator uses the global goal of modern energy for everyone by 2030.
+
 **[Open the simulator](https://africaclimateandenergyevidencelab.github.io/Policy-Simulator/policy-simulator.html)**
 
 This is a demo version. Outside experts haven't reviewed it yet, so please use it with caution for real decisions.
@@ -14,11 +16,15 @@ See also the [climate activity explorer](https://africaclimateandenergyevidencel
 
 - `policy-simulator.html`: the whole tool
 - `simulator-data.csv`: the figures used, one row per country
+- `policy-list.csv`: 233 policies covering all 54 countries, with source links and whether each one can be tested
 - `simulator-preview.png`: picture for the website
 
 ## Sources
 
 - Access to electricity in 2014, 2019 and 2024: World Bank, World Development Indicators, EG.ELC.ACCS.ZS, updated December 2026, CC BY 4.0. https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS
+- Access to clean cooking in 2014, 2019 and 2024: World Bank, World Development Indicators, EG.CFT.ACCS.ZS, updated December 2026, CC BY 4.0. https://data.worldbank.org/indicator/EG.CFT.ACCS.ZS
+- National targets and policies: national energy compacts and 2026 progress reports, published by the World Bank. https://www.worldbank.org/ext/en/energizingafrica/national-energy-compacts
+- Policies for the other 19 countries: climate plans sent to the UN, government documents and development bank reports, linked in `policy-list.csv`. For Djibouti and Libya, we found only news reports.
 - Population: Our World in Data, CC BY 4.0. https://github.com/owid/co2-data
 
 Growth rates and the number of people reached each year were calculated from these figures.
@@ -31,6 +37,8 @@ Using only figures up to 2019, the "Today's pace" option was used to estimate 20
 - Within 10 points: 43 of 48 countries
 - Real figure inside the likely range: 33 of 48, when about 38 would be expected
 
+The same check for clean cooking covered 47 countries. The typical miss was 1 point, and 34 of 47 real figures were inside the likely range. The World Bank's cooking figures are smooth, modelled estimates, so they are easier to match.
+
 The effects of more money, faster crews and off-grid power haven't been tested.
 
 ## Limits
@@ -38,4 +46,9 @@ The effects of more money, faster crews and off-grid power haven't been tested.
 - It isn't a forecast, and it doesn't judge any government's plan.
 - Several inputs are assumptions, including the cost of the last homes, off-grid costs and crew growth. They are marked in the tool.
 - It treats each country as one place, and leaves out conflict, power supply, reliability, debt and affordability.
+- A target test looks only at speed. It doesn't show whether the money, fuel or equipment will be there.
+- Many plans count improved wood or charcoal stoves as clean cooking. The World Bank doesn't, so those targets can look harder to reach than they are.
+- Where a plan gives no year for its current figure, the simulator uses 2024.
+- Some documents are old, including those for Cabo Verde, Guinea-Bissau, Mali and South Sudan.
+- The policy list covers main points, not every policy, and policies may have changed since the plans were published.
 - National figures can differ from the World Bank's.
