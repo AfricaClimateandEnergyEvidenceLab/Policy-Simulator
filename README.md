@@ -5,7 +5,7 @@ Free, interactive demo tools about climate and energy in Africa.
 - **[Climate activity explorer](https://africaclimateandenergyevidencelab.github.io/climate-explorer/)** shows which activities release greenhouse gases in each African country.
 - **[Policy simulator](https://africaclimateandenergyevidencelab.github.io/climate-explorer/policy-simulator.html)** lets you choose any African country and test how money, crew growth, off-grid power and delays could change when everyone has electricity.
 
-Both are demo versions. Outside experts haven't reviewed them yet, so please don't use them with caution for real decisions.
+Both are demo versions. Outside experts haven't reviewed them yet, so please use them with caution for real decisions.
 
 Made by Francisca Zacharia John, founder of [ACEEL, the African Climate and Energy Evidence Lab](https://www.aceel.org/). Contact: aceel.info@gmail.com
 
