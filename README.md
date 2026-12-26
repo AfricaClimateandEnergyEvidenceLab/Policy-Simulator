@@ -2,6 +2,8 @@
 
 When could everyone in your country have electricity? Choose any African country and test how money, crew growth, off-grid power and delays could change the answer, across 1,000 simulated futures.
 
+**What would a policy change?** Choose a country and one of its policies, and compare the country as it is with the country after the policy. The table shows electricity, clean cooking, emissions, land and water used for power, and wood used for cooking.
+
 You can also test real energy targets, for electricity and clean cooking. The simulator shows where the recent pace leads, and how fast people would need to be reached to meet the target. Targets from national energy compacts are in for 35 countries. For the other 19, we used climate plans, government documents and other official sources. Where we found no national target to test, the simulator uses the global goal of modern energy for everyone by 2030.
 
 **[Open the simulator](https://africaclimateandenergyevidencelab.github.io/Policy-Simulator/policy-simulator.html)**
@@ -16,7 +18,7 @@ See also the [climate activity explorer](https://africaclimateandenergyevidencel
 
 - `policy-simulator.html`: the whole tool
 - `simulator-data.csv`: the figures used, one row per country
-- `policy-list.csv`: 233 policies covering all 54 countries, with source links and whether each one can be tested
+- `policy-list.csv`: 233 policies covering all 54 countries, with source links and what the simulator can test for each one
 - `simulator-preview.png`: picture for the website
 
 ## Sources
@@ -26,6 +28,12 @@ See also the [climate activity explorer](https://africaclimateandenergyevidencel
 - National targets and policies: national energy compacts and 2026 progress reports, published by the World Bank. https://www.worldbank.org/ext/en/energizingafrica/national-energy-compacts
 - Policies for the other 19 countries: climate plans sent to the UN, government documents and development bank reports, linked in `policy-list.csv`. For Djibouti and Libya, we found only news reports.
 - Population: Our World in Data, CC BY 4.0. https://github.com/owid/co2-data
+
+- Electricity made in each country, by source: Our World in Data, from Ember and the Energy Institute, CC BY 4.0. https://github.com/owid/energy-data
+- Land used for power: Lovering and others, 2022. https://doi.org/10.1371/journal.pone.0270155
+- Water used for power: Macknick and others, 2012, for plants in the United States. https://doi.org/10.1088/1748-9326/7/4/045802
+- Emissions from new solar, wind and hydropower: IPCC Fifth Assessment Report, Working Group III, Annex III
+- Wood used for cooking, and the share that forests can't grow back: UN climate project documents and UN default values
 
 Growth rates and the number of people reached each year were calculated from these figures.
 
@@ -46,6 +54,8 @@ The effects of more money, faster crews and off-grid power haven't been tested.
 - It isn't a forecast, and it doesn't judge any government's plan.
 - Several inputs are assumptions, including the cost of the last homes, off-grid costs and crew growth. They are marked in the tool.
 - It treats each country as one place, and leaves out conflict, power supply, reliability, debt and affordability.
+- Effects on emissions, land and water are rough estimates from average figures. They cover power production and home cooking only, and leave out power lines, water lost from hydropower reservoirs, farming, wildlife and jobs. They haven't been tested against the past.
+- Policies about money or prices, and those without a clear figure, are in the list but their effects can't be calculated.
 - A target test looks only at speed. It doesn't show whether the money, fuel or equipment will be there.
 - Many plans count improved wood or charcoal stoves as clean cooking. The World Bank doesn't, so those targets can look harder to reach than they are.
 - Where a plan gives no year for its current figure, the simulator uses 2024.
