@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACEEL policy simulator</title>
+<meta name="description" content="A free demo from ACEEL. Test policies and see how many of 2,000 simulated futures reach Tanzania’s 2030 electricity connection target.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#00112b);--ink:light-dark(#001a40,#eef5f8);--soft:light-dark(#4c6072,#aec3d3);--line:light-dark(#d5e1e6,#2a4568);--pan:light-dark(#eef6f4,#06213f);--sun:#f4b74a;--bad:light-dark(#c22e4b,#ff8096);--mid:light-dark(#0b7a70,#2cc9b5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,Arial,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+h1,h2{line-height:1.08;margin:0 0 12px;text-wrap:balance}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3.2vw,34px)}
+p{margin:0 0 14px;max-width:68ch}a{color:inherit}.soft{color:var(--soft)}
+button,input,a{outline-offset:3px}:focus-visible{outline:3px solid var(--mid)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:#001a40;color:#fff;border-bottom:5px solid #14b8a6}.top .in{display:grid;gap:28px}
+.top .tag{color:#bcd3e2;margin:0 0 10px;font-size:15px}
+#village{display:grid;grid-template-columns:repeat(20,1fr);gap:4px 3px}
+#village svg{width:100%;display:block}
+.big{font-size:clamp(52px,9vw,92px);font-weight:700;line-height:1;color:var(--sun);display:block}
+.res p{margin:8px 0 0}
+@media(min-width:860px){.top .in{grid-template-columns:5fr 6fr;align-items:center}}
+@media(max-width:480px){#village{grid-template-columns:repeat(14,1fr)}}
+</style>
+<header class="band top"><div class="in">
+<div class="res"><p class="tag"><a href="https://www.aceel.org/">ACEEL</a> policy simulator · demo version, not for real decisions</p>
+<h1>Can Tanzania connect enough homes by 2030?</h1>
+<span class="big" id="chance"></span><p id="chancetext"></p></div>
+<figure style="margin:0"><div id="village" role="img" aria-label="Houses lit in proportion to the target reached"></div>
+<figcaption style="margin-top:10px;font-size:15px;color:#bcd3e2" id="cap"></figcaption></figure>
+</div></header>
+
+<style>
+.ctl{background:var(--pan)}.pre{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 22px}
+.pre button{min-height:44px;padding:8px 16px;border:1px solid var(--mid);border-radius:22px;background:transparent;color:var(--ink);font:500 16px/1.2 inherit;font-family:inherit;cursor:pointer}
+.pre button[aria-pressed=true]{background:#0b7a70;color:#fff;border-color:#0b7a70}
+.sl{display:grid;gap:22px 40px}@media(min-width:760px){.sl{grid-template-columns:1fr 1fr}}
+.sl label{display:flex;justify-content:space-between;gap:12px;font-weight:700}.sl output{white-space:nowrap}
+.sl input{width:100%;height:44px;accent-color:#0b8a7e;margin:0}.sl small{display:block;color:var(--soft);font-size:14px;line-height:1.4}
+#bar{position:sticky;top:0;z-index:3;background:#001a40;color:#fff;padding:10px max(5vw,16px);font-size:15px}
+#bar b{color:var(--sun)}
+</style>
+<div id="bar" aria-live="polite"></div>
+<section class="band ctl"><div class="in"><h2>Choose a policy</h2>
+<p>Start with a ready-made policy, then move the sliders. Each change is tested in 2,000 possible futures.</p>
+<div class="pre" id="pre"></div><div class="sl" id="sl"></div></div></section>
+
+<style>.say{font-size:clamp(18px,2.2vw,22px);line-height:1.45;max-width:60ch}#fan{width:100%;height:330px;display:block}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:22px;border-top:1px solid var(--line);padding-top:18px}.nums b{display:block;font-size:30px;line-height:1.1}</style>
+<section class="band"><div class="in"><h2>What happens</h2><p class="say" id="say"></p>
+<svg id="fan" role="img" aria-label="Chart of electricity connections from 2024 to 2030 against the target"></svg><p class="soft" style="font-size:14px;margin:4px 0 0">Each year marks the end of December. The shaded area covers 8 out of 10 futures.</p>
+<div class="nums" id="nums"></div></div></section>
+
+<style>.cmp div.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.trk{grid-column:1/-1;height:18px;background:var(--line);position:relative}.trk i{position:absolute;inset:0 auto 0 0;background:var(--mid)}.trk u{position:absolute;top:0;bottom:0;background:var(--sun);opacity:.65}
+.me{font-weight:700}</style>
+<section class="band ctl"><div class="in"><h2>Which policy holds up best?</h2>
+<p>The bar shows how much of the target each policy typically reaches. The yellow part is the likely range, covering 8 out of 10 futures.</p><div class="cmp" id="cmp"></div></div></section>
+
+<style>table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:2px 0}td:first-child{font-weight:700}}
+.lim li{margin-bottom:8px;max-width:68ch}</style>
+<section class="band"><div class="in"><h2>Where the numbers come from</h2>
+<table><thead><tr><th>Input</th><th>Value used</th><th>Basis</th></tr></thead><tbody id="src"></tbody></table></div></section>
+<section class="band ctl"><div class="in"><h2>What this demo can’t tell you yet</h2><ul class="lim">
+<li><b>It hasn’t been tested on past years.</b> Check it against 2015 to 2025 before trusting its results.</li>
+<li><b>Several inputs are assumptions,</b> marked above. Changing them can change the answer, so energy experts should review them.</li>
+<li><b>“Today’s pace” may be too hopeful.</b> It uses 2025/26, when 0.84 million customers were added. In the two years before, about 0.5 to 0.6 million were added each year.</li>
+<li><b>It doesn’t judge the government’s plan.</b> “Planned money” uses the Compact’s budget, but crew growth, delays and spending rates are our assumptions.</li>
+<li><b>It treats Tanzania as one place.</b> A real version needs regions, distances and village data.</li>
+<li><b>It ignores</b> power supply, reliability, whether families can afford electricity, and homes that share one meter.</li>
+<li><b>Official connection rates and customer counts don’t match neatly.</b> The reported rate of 52.1% is higher than customers divided by census-based households, so this demo tracks connections against the plan’s total.</li>
+</ul><p>This demo hasn’t been reviewed by outside experts. Found a mistake, or want to help test it? Write to <a href="mailto:aceel.info@gmail.com">aceel.info@gmail.com</a>.</p><p class="soft">Made by Francisca Zacharia John, founder of <a href="https://www.aceel.org/">ACEEL, the African Climate and Energy Evidence Lab</a>, with help from AI. The text explaining each result follows fixed rules.</p></div></section>
+
+<script>{
+const $=i=>document.getElementById(i),START=6.32,PACE=.83,TARGET=13.5,N=2000;
+const L=[
+{k:'money',n:'Money for connections',min:200,max:2500,s:10,f:v=>'$'+v.toLocaleString('en-US')+'m a year',h:'The Compact’s plan works out at about $790m a year.'},
+{k:'speed',n:'How fast crews can grow',min:0,max:60,s:1,f:v=>v+'% a year',h:'Extra homes crews can connect each year, compared with the year before.'},
+{k:'mini',n:'Share of money for mini-grids',min:0,max:40,s:1,f:v=>v+'%',h:'Small local grids for villages far from the main lines.'},
+{k:'sol',n:'Share of money for home solar',min:0,max:30,s:1,f:v=>v+'%',h:'Gives basic power, but doesn’t count towards this target.'},
+{k:'late',n:'Risk that money arrives late',min:0,max:100,s:5,f:v=>v+'%',h:'If late, spending stays near today’s level for one or two years.'}];
+const P={'Today’s pace':{money:690,speed:0,mini:3,sol:0,late:0},'Planned money':{money:790,speed:20,mini:3,sol:0,late:30},'More money only':{money:1600,speed:10,mini:3,sol:0,late:30},'Faster crews only':{money:790,speed:40,mini:3,sol:0,late:30},'Money and crews':{money:1600,speed:40,mini:3,sol:0,late:30}};
+let seed=20261223;const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const tri=(a,m,b)=>{const u=rnd(),c=(m-a)/(b-a);return u<c?a+Math.sqrt(u*(b-a)*(m-a)):b-Math.sqrt((1-u)*(b-a)*(b-m))};
+const D=Array.from({length:N},()=>({grid:tri(424,557,1100),mg:tri(1000,1500,2100),sh:tri(30,120,200),paid:tri(.6,.88,1),g:tri(-.1,0,.1),late:rnd(),two:rnd()<.4,hh:tri(.028,.032,.034)}));
+const q=(a,p)=>a[Math.min(a.length-1,Math.floor(p*a.length))];
+function run(x){const end=[],yrs=[[],[],[],[],[]],sol=[],spend=[],share=[];let hit=0,crew=0,tot=0;
+for(const d of D){let c=START+PACE/2,cap=PACE,mc=.05,so=0,sp=0;yrs[0].push(c);const lag=d.late*100<x.late?(d.two?2:1):0;
+for(let y=1;y<5;y++){cap*=1+Math.max(-.05,x.speed/100+d.g);const m=(y<=lag?Math.min(x.money,690):x.money)*d.paid,mm=m*x.mini/100,ms=m*x.sol/100,mg=m-mm-ms;
+const can=mg/d.grid,gr=Math.min(can,cap),mi=Math.min(mm/d.mg,mc),s=Math.min(ms/d.sh,1);if(can>cap)crew++;tot++;mc*=2;c+=gr+mi;so+=s;sp+=gr*d.grid+mi*d.mg+s*d.sh;yrs[y].push(c)}
+if(c>=TARGET)hit++;end.push(c);sol.push(so);spend.push(sp);share.push(c/(14.152803*Math.pow(1+d.hh,8.35)))}
+const S=a=>a.sort((a,b)=>a-b);[end,sol,spend,share,...yrs].forEach(S);
+return{hit:hit/N,lo:q(end,.1),md:q(end,.5),hi:q(end,.9),y:yrs.map(a=>[q(a,.1),q(a,.5),q(a,.9)]),sol:q(sol,.5),sp:q(spend,.5),share:q(share,.5),crew:crew/tot}}
+globalThis.__run=run;globalThis.__P=P;
+if(typeof document!=='undefined'&&$('sl')){
+let X={...P['Money and crews']};try{const s=JSON.parse(localStorage.getItem('aceel-sim'));if(s)for(const l of L)if(Number.isFinite(s[l.k]))X[l.k]=Math.min(l.max,Math.max(l.min,s[l.k]))}catch(e){}
+$('sl').innerHTML=L.map(l=>`<div><label for="s-${l.k}">${l.n}<output id="o-${l.k}" for="s-${l.k}"></output></label><input type="range" id="s-${l.k}" min="${l.min}" max="${l.max}" step="${l.s}" aria-describedby="h-${l.k}"><small id="h-${l.k}">${l.h}</small></div>`).join('');
+$('pre').innerHTML=Object.keys(P).map((n,i)=>`<button type="button" id="p${i}">${n}</button>`).join('');
+const base=Object.entries(P).map(([n,x])=>[n,run(x)]),same=(a,b)=>L.every(l=>a[l.k]===b[l.k]),m1=v=>v.toFixed(1)+'m';
+let R;
+const house=t=>{const w=t==2?'#f4b74a':t==1?'#94733a':'#1d3a60',b=t?'#2b6f7c':'#102a50';return`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 12 2l10 9z" fill="${t?'#7cc7bf':'#24426a'}"/><path d="M4 11h16v12H4z" fill="${b}"/><path d="M7 14h4v4H7zM13 14h4v4h-4z" fill="${w}"/></svg>`};
+function chart(){const s=$('fan'),W=s.clientWidth||340,H=330,l=34,r=14,t=26,b=30,X0=y=>l+(y-2024)/6*(W-l-r),Y=v=>H-b-(v-4)/(18-4)*(H-t-b),cl=v=>Math.min(v,18);
+const xs=[2026,2027,2028,2029,2030],a=xs.map((x,i)=>`${X0(x)},${Y(cl(R.y[i][2]))}`),c=xs.map((x,i)=>`${X0(x)},${Y(cl(R.y[i][0]))}`).reverse();
+s.innerHTML=[4,8,12,16].map(v=>`<path d="M${l} ${Y(v)}H${W-r}" stroke="var(--line)"/><text x="0" y="${Y(v)+5}" fill="var(--soft)" font-size="14">${v}m</text>`).join('')+xs.concat(2024,2025).map(x=>`<text x="${X0(x)}" y="${H-8}" text-anchor="${x==2030?'end':x==2024?'start':'middle'}" fill="var(--soft)" font-size="14">${W<420?"’"+String(x).slice(2):x}</text>`).join('')+
+`<polygon points="${a.concat(c).join(' ')}" fill="var(--sun)" opacity=".45"/><path d="M${l} ${Y(TARGET)}H${W-r}" stroke="var(--bad)" stroke-width="2" stroke-dasharray="7 5"/><text x="${l+4}" y="${Y(TARGET)-9}" fill="var(--bad)" font-size="15" font-weight="700">Target: 13.5m connections</text>
+<path d="M${X0(2024)} ${Y(5.22)}L${X0(2025.5)} ${Y(START)}" stroke="var(--ink)" stroke-width="3" fill="none"/><path d="M${X0(2025.5)} ${Y(START)}L${xs.map((x,i)=>X0(x)+' '+Y(cl(R.y[i][1]))).join('L')}" stroke="var(--mid)" stroke-width="3" fill="none"/><circle cx="${X0(2025.5)}" cy="${Y(START)}" r="5" fill="var(--ink)"/><text x="${X0(2025.5)+8}" y="${Y(START)+22}" fill="var(--ink)" font-size="14">6.3m in mid-2026</text>`}
+function draw(){R=run(X);const n=Math.round(R.hit*100),pc=v=>Math.round(v/TARGET*100);
+const ch=n==0&&R.hit>0?'Under 1 in 100':n==100&&R.hit<1?'Over 99 in 100':n+' in 100';$('chance').textContent=ch;
+$('chancetext').textContent=`simulated futures reach the target in this demo model. A typical one gets to ${m1(R.md)} connections, against 13.5m needed.`;
+$('village').innerHTML=Array.from({length:100},(_,i)=>house(i<pc(R.lo)?2:i<pc(R.hi)?1:0)).join('');
+$('cap').textContent='Each house is 1% of the target. Bright windows are lit in at least 9 of 10 futures, dim ones only in some, dark ones in almost none.';
+$('bar').innerHTML=`<b>${ch}</b> futures reach the target · typical result ${m1(R.md)} of 13.5m`;
+for(const l of L){$('s-'+l.k).value=X[l.k];$('o-'+l.k).textContent=l.f(X[l.k])}
+Object.values(P).forEach((p,i)=>$('p'+i).setAttribute('aria-pressed',same(p,X)));
+const gap=TARGET-R.md,c=Math.round(R.crew*100);
+$('say').textContent=(gap>0?`This policy typically falls ${m1(gap)} connections short. `:`This policy typically passes the target by ${m1(-gap)}. `)+(c>60?'Crews are the main limit: there is often more money than they can turn into connections. Training, materials and contractors would help more than extra funds.':c<40?'Money is the main limit: crews could often connect more homes if funds covered it.':'Money and crews hold it back about equally, so raising only one brings a small gain.')+(X.late>=50?' Late funding is also a serious risk here.':'');
+$('nums').innerHTML=[[m1(R.lo)+' to '+m1(R.hi),'connections by 2030 in 8 of 10 futures'],[Math.round(R.share*100),'connections for every 100 estimated homes'],['$'+(R.sp/1000).toFixed(1)+'bn','typically spent, 2027 to 2030'],[X.sol?m1(R.sol):'None','extra homes with basic solar']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');
+$('cmp').innerHTML=[...base,...(Object.values(P).some(p=>same(p,X))?[]:[['Your policy',R]])].map(([k,r])=>{const w=v=>Math.min(100,v/16*100);return`<div class="r ${k=='Your policy'?'me':''}"><span>${k}</span><span>${Math.round(r.hit*100)} in 100 succeed · ${pc(r.md)}% of target</span><div class="trk"><i style="width:${w(r.md)}%"></i><u style="left:${w(r.lo)}%;width:${w(r.hi)-w(r.lo)}%"></u><s style="position:absolute;top:-4px;bottom:-4px;left:${w(TARGET)}%;width:3px;background:var(--bad)"></s></div></div>`}).join('')+'<p class="soft" style="margin-top:12px">The red line marks the target.</p>';
+chart();try{localStorage.setItem('aceel-sim',JSON.stringify(X))}catch(e){}}
+for(const l of L)$('s-'+l.k).addEventListener('input',e=>{X[l.k]=+e.target.value;draw()});
+Object.values(P).forEach((p,i)=>$('p'+i).addEventListener('click',()=>{X={...p};draw()}));
+const C='https://www.worldbank.org/content/dam/theworldbankgroupasset/document/2026/m300-energy-compacts/Tanzania-M300-AES-Compact.pdf',E='https://ewura.go.tz/uploads/documents/en-1791188214-The%20Electricity%20Sub%20Sector%20Performance%20Review%20Report%20June%202026.pdf',M='https://www.esmap.org/sites/default/files/esmap-files/Mini%20Grids%20for%20Half%20a%20Billion%20People%20-%20OKR%20Download%20Version_compressed_MKA.pdf',G='https://documents1.worldbank.org/curated/en/732841558714625815/pdf/Investing-in-Mini-Grids-Now-Integrating-with-the-Main-Grid-Later-A-Menu-of-Good-Policy-and-Regulatory-Option.pdf',H='https://www.nbs.go.tz/uploads/statistics/documents/en-1764003000-Housing%20Condition,%20Household%20Amenities%20and%20Assets.pdf',a=(u,t)=>`<a href="${u}">${t}</a>`;
+$('src').innerHTML=[
+['Connections in mid-2026','6.32 million, up 0.83 million in a year',a(E,'EWURA electricity review, June 2026')+'. Includes business customers.'],
+['Target for 2030','13.5 million','5.2 million at the end of 2024 plus 8.3 million new ones, from the '+a(C,'National Energy Compact')],
+['Planned money','About $790m a year','Compact: $4.75bn for last-mile, distribution and off-grid work, spread evenly over 2025 to 2030'],
+['Cost of a grid connection','$424 to $1,100, most often $557','Low and middle values: Compact costs divided by 8.3 million. High value: '+a(G,'World Bank, urban Tanzania')+'. The same report gives $2,300 for rural areas, so remote homes may cost far more.'],
+['Cost of a mini-grid connection','$1,000 to $2,100, most often $1,500','Range from ESMAP surveys; middle value is an assumption'],
+['Cost of a home solar system','$30 to $200, most often $120',a(M,'ESMAP')+'; middle value is an assumption'],
+['Homes in Tanzania','14.15 million in 2022, growing 2.8% to 3.4% a year',a(H,'2022 census')+'; growth range is an assumption around the census rate of 3.2%'],
+['Share of planned money actually spent','60% to 100%, most often 88%','Assumption'],
+['Today’s yearly spending','About $690m','Assumption: the amount that keeps today’s pace going in this model'],
+['Crew growth, delays and mini-grid limits','Set by the sliders; mini-grids start at 50,000 a year and can double','Assumption']].map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+draw();const ro=new ResizeObserver(()=>chart());ro.observe($('fan'));
+}
+}</script></body></html>
