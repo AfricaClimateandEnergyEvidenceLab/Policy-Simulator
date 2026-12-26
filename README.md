@@ -55,6 +55,4 @@ The effects of more money, faster crews and off-grid power haven't been tested.
 - It treats each country as one place, and leaves out conflict, power supply, reliability, debt and affordability.
 - National figures can differ from the World Bank's.
 
-## AI use
 
-These tools were developed with the assistance of AI.
