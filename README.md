@@ -18,7 +18,7 @@ See also the [climate activity explorer](https://africaclimateandenergyevidencel
 
 - `policy-simulator.html`: the whole tool
 - `simulator-data.csv`: the figures used, one row per country
-- `policy-list.csv`: 233 policies covering all 54 countries, with source links and what the simulator can test for each one
+- `policy-list.csv`: 1026 policies and 54 national emissions targets, with source links and what the simulator can test for each one
 - `simulator-preview.png`: picture for the website
 
 ## Sources
@@ -27,6 +27,8 @@ See also the [climate activity explorer](https://africaclimateandenergyevidencel
 - Access to clean cooking in 2014, 2019 and 2024: World Bank, World Development Indicators, EG.CFT.ACCS.ZS, updated December 2026, CC BY 4.0. https://data.worldbank.org/indicator/EG.CFT.ACCS.ZS
 - National targets and policies: national energy compacts and 2026 progress reports, published by the World Bank. https://www.worldbank.org/ext/en/energizingafrica/national-energy-compacts
 - Policies for the other 19 countries: climate plans sent to the UN, government documents and development bank reports, linked in `policy-list.csv`. For Djibouti and Libya, we found only news reports.
+- Transport, farming, forests, industry and waste policies for all 54 countries: national climate plans sent to the UN. The UN's list of active plans doesn't show Libya's 2026 plan
+- National emissions targets: national climate plans. The targets for Mozambique and Sierra Leone come from a published summary: https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1816888/full
 - Population: Our World in Data, CC BY 4.0. https://github.com/owid/co2-data
 
 - Electricity made in each country, by source: Our World in Data, from Ember and the Energy Institute, CC BY 4.0. https://github.com/owid/energy-data
@@ -60,5 +62,6 @@ The effects of more money, faster crews and off-grid power haven't been tested.
 - Many plans count improved wood or charcoal stoves as clean cooking. The World Bank doesn't, so those targets can look harder to reach than they are.
 - Where a plan gives no year for its current figure, the simulator uses 2024.
 - Some documents are old, including those for Cabo Verde, Guinea-Bissau, Mali and South Sudan.
+- Savings shown for transport, farming, forests, industry and waste are each plan's own estimates. We haven't calculated or tested them.
 - The policy list covers main points, not every policy, and policies may have changed since the plans were published.
 - National figures can differ from the World Bank's.
