@@ -1,10 +1,8 @@
 # ACEEL policy simulator for Africa
 
-When could everyone in your country have electricity? Choose any African country and test how money, crew growth, off-grid power and delays could change the answer, across 1,000 simulated futures.
+What would a government policy change? Choose an African country and one of its policies, and compare three things: the country as it is, the country with the policy, at a pace based on past data, and the result if the target is fully met. The table shows electricity, clean cooking, emissions, land and water used for power, and wood used for cooking.
 
-**What would a policy change?** Choose a country and one of its policies, and compare the country as it is with the country after the policy. The table shows electricity, clean cooking, emissions, land and water used for power, and wood used for cooking.
-
-You can also test real energy targets, for electricity and clean cooking. The simulator shows where the recent pace leads, and how fast people would need to be reached to meet the target. Targets from national energy compacts are in for 35 countries. For the other 19, we used climate plans, government documents and other official sources. Where we found no national target to test, the simulator uses the global goal of modern energy for everyone by 2030.
+For electricity and clean cooking targets, the simulator also tests whether they can be reached in time, across 1,000 simulated futures. It also gives the year when everyone could have electricity. It shows where the recent pace leads, and how fast people would need to be reached to meet the target. Targets from national energy compacts are in for 35 countries. For the other 19, we used climate plans, government documents and other official sources. Where we found no national target to test, the simulator uses the global goal of modern energy for everyone by 2030.
 
 **[Open the simulator](https://africaclimateandenergyevidencelab.github.io/Policy-Simulator/policy-simulator.html)**
 
@@ -41,7 +39,7 @@ Growth rates and the number of people reached each year were calculated from the
 
 ## Test against the past
 
-Using only figures up to 2019, the "Today's pace" option was used to estimate 2024 for the 48 countries below 95% access in 2019.
+Using only figures up to 2019, the recent pace was used to estimate 2024 for the 48 countries below 95% access in 2019.
 
 - Typical miss: 2.9 percentage points
 - Within 10 points: 43 of 48 countries
@@ -49,12 +47,11 @@ Using only figures up to 2019, the "Today's pace" option was used to estimate 20
 
 The same check for clean cooking covered 47 countries. The typical miss was 1 point, and 34 of 47 real figures were inside the likely range. The World Bank's cooking figures are smooth, modelled estimates, so they are easier to match.
 
-The effects of more money, faster crews and off-grid power haven't been tested.
-
 ## Limits
 
+- Results "with policy" are based on past progress in African countries. The future can be better or worse, and policies for stoves, power losses and closing coal plants have no past data to compare with.
 - It isn't a forecast, and it doesn't judge any government's plan.
-- Several inputs are assumptions, including the cost of the last homes, off-grid costs and crew growth. They are marked in the tool.
+- Several inputs are assumptions, such as how much power new users need. They are marked in the tool.
 - It treats each country as one place, and leaves out conflict, power supply, reliability, debt and affordability.
 - Effects on emissions, land and water are rough estimates from average figures. They cover power production and home cooking only, and leave out power lines, water lost from hydropower reservoirs, farming, wildlife and jobs. They haven't been tested against the past.
 - Policies about money or prices, and those without a clear figure, are in the list but their effects can't be calculated.
@@ -65,3 +62,17 @@ The effects of more money, faster crews and off-grid power haven't been tested.
 - Savings shown for transport, farming, forests, industry and waste are each plan's own estimates. We haven't calculated or tested them.
 - The policy list covers main points, not every policy, and policies may have changed since the plans were published.
 - National figures can differ from the World Bank's.
+
+## Use and credit
+
+© 2026 ACEEL.
+
+You're free to use, share and change this tool for non-commercial purposes under the Creative Commons Attribution-NonCommercial 4.0 licence (CC BY-NC 4.0): https://creativecommons.org/licenses/by-nc/4.0/
+
+For commercial use, write to aceel.info@gmail.com.
+
+Please credit it like this, link to the licence, and say if you changed anything:
+
+> ACEEL (2026). Policy Simulator. www.aceel.org. CC BY-NC 4.0
+
+This licence covers our own code, text and design. It doesn't cover the ACEEL name and logo. Data from other publishers keeps its own terms, listed under the data sources above. Don't suggest that ACEEL supports your work or your changes.

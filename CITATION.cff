@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this tool, please cite it as below."
+type: software
+title: "Policy Simulator"
+version: "1.0"
+abstract: "A free web tool for testing energy and climate policies in 54 African countries. It gives rough estimates of effects on electricity access, clean cooking, emissions, land and water. Demo version, not yet reviewed by outside experts."
+authors:
+  - name: "ACEEL"
+    website: "https://www.aceel.org"
+    email: "aceel.info@gmail.com"
+license: CC-BY-NC-4.0
+url: "https://africaclimateandenergyevidencelab.github.io/Policy-Simulator/policy-simulator.html"
+repository-code: "https://github.com/africaclimateandenergyevidencelab/Policy-Simulator"
+keywords:
+  - Africa
+  - energy policy
+  - climate policy
+  - electricity access
+  - clean cooking
